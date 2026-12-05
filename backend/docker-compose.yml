@@ -1,0 +1,17 @@
+# Postgres + pgvector and Redis for local development.
+#   docker compose up -d
+# then in .env:  POSTGRES_DB=papermind  POSTGRES_PASSWORD=papermind  POSTGRES_HOST=localhost
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: papermind
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: papermind
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+volumes:
+  pgdata:

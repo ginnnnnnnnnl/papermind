@@ -1,0 +1,8 @@
+# Never put secrets or local data in an image you push to Docker Hub.
+.env
+venv/
+media/
+staticfiles/
+db.sqlite3
+__pycache__/
+*.pyc
